@@ -384,41 +384,33 @@ button:hover { background: rgba(9, 121, 105, 0.15); box-shadow: 0 0 15px var(--e
 
 
 @media screen and (max-width: 768px) {
-    body {
-        overflow-y: auto;
+    /* Khóa chết trục ngang của toàn bộ trang web để ngăn chặn cuộn ngang */
+    html, body {
+        overflow-x: hidden !important;
+        width: 100%;
+        position: relative;
     }
 
-    /* Hủy bỏ không gian 3D và dàn thẳng cuốn sách */
+    /* Quan trọng: Box bọc bên ngoài cuốn sách phải được căn giữa tuyệt đối */
+    /* Lưu ý: Đổi .book-container thành class của thẻ div đang bọc ngoài cùng cuốn sách của Thành */
+    .book-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100vw;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
     .book {
-        perspective: none !important;
-        transform: none !important;
-        width: 95% !important;
-        height: auto !important;
-        margin: 20px auto !important;
-        display: flex !important;
-        flex-direction: column !important; /* Xếp dọc các trang */
-    }
-
-    /* Chuyển các trang sách thành dạng khối xếp chồng lên nhau */
-    .page {
-        position: relative !important;
-        width: 100% !important;
-        height: auto !important;
-        min-height: 500px; /* Chiều cao tối thiểu để chứa nội dung */
-        transform: none !important;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.8) !important;
-        margin-bottom: 30px !important;
-        border-radius: 8px !important;
-    }
-
-    /* Vô hiệu hóa hiệu ứng lật trang trên Mobile */
-    .page.flipped, 
-    .page:hover {
-        transform: none !important;
-    }
-    
-    /* Ẩn các nút bấm lật trang (nếu có) vì giờ đã chuyển sang cuộn dọc */
-    .next-btn, .prev-btn {
-        display: none !important;
+        /* Giả sử cuốn sách lúc mở 2 trang có chiều rộng là 800px.
+           Lệnh này lấy chiều rộng màn hình di động (100vw) chia cho 850 (trừ hao lề) 
+           để tự động ra tỷ lệ scale chuẩn xác nhất mà không bao giờ bị tràn */
+        transform: scale(calc(100vw / 850)) !important;
+        transform-origin: center center !important;
+        margin: 0 !important;
+        
+        /* Nếu transform vẫn cứng đầu, có thể bật thử lệnh zoom bên dưới và tắt transform */
+        /* zoom: 0.45; */ 
     }
 }
