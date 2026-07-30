@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grimoire of Araziel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="fireflies-container" id="fireflies"></div>
+
+    <div class="book-wrapper">
+        <div class="book" id="grimoire">
+            
+            <!-- PAGE 1: Cover (Front) & Profile (Back) -->
+            <div class="page" id="page-1" style="z-index: 14;">
+                <div class="front cover-front">
+                    <h1 class="glow-text">The Grimoire</h1>
+                    <p class="subtitle">of Araziel</p>
+                    <button class="btn-action" onclick="turnPage(1)">Unseal the Grimoire</button>
+                    <div class="drag-hint">Swipe / Drag left to open</div>
+                </div>
+                
+                <div class="back paper"> <!-- LEFT SPREAD 1: Profile -->
+                    <div class="content profile-section">
+                        <div class="avatar-container">
+                            <!-- User's Avatar Image -->
+                            <img src="The Researcher of Dark Angels.jpg" alt="Araziel" class="avatar-img">
+                            <div class="avatar-glow-overlay"></div>
+                        </div>
+                        <h2 class="profile-name glow-text">Araziel</h2>
+                        <h4 class="profile-title">Compliance Inquisitor & Loremaster</h4>
+                        
+                        <div class="motto-container">
+                            <p class="motto">"Our life-blood is spilt, that the progeny may walk in light."</p>
+                        </div>
+                        
+                        <!-- Added expanded lore/info and adjusted the box -->
+                        <div class="profile-desc-box">
+                            <p class="profile-desc">
+                                Overseeing the sanctification of digital assets and enforcing ironclad security edicts. A veteran of multi-season campaigns, architect of hidden truths, and seeker of forbidden lore within the deepest archives.
+                            </p>
+                        </div>
+                        
+                        <div class="royal-seal" onclick="jumpToContact()">
+                            <span>Join<br>The<br>Legion</span>
+                        </div>
+                    </div>
+                    <div class="page-footer">
+                        <span onclick="turnBack(1)">&#8592; The Bindings</span>
+                        <span>1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Chronicles (Front) & Wards & Skills (Back) -->
+            <div class="page" id="page-2" style="z-index: 13;">
+                <div class="front paper"> <!-- RIGHT SPREAD 1: Timeline -->
+                    <div class="content">
+                        <h2>Chronicles</h2>
+                        <div class="timeline">
+                            <div class="timeline-item" onclick="stampStatus(this, 'SECURED')">
+                                <span class="date">M2.026</span>
+                                <h3>Asset Recovery Command</h3>
+                                <p>Coordinated the retrieval and securing of critical hardware (S/N: 5V989K3). Established strict data backup mandates.</p>
+                                <div class="stamp"></div>
+                            </div>
+                            <div class="timeline-item" onclick="stampStatus(this, 'PURGED')">
+                                <span class="date">M2.026</span>
+                                <h3>Purge Protocol INC0159803</h3>
+                                <p>Investigated origins of anomalous files. Enforced the eradication of unauthorized software to secure the perimeter.</p>
+                                <div class="stamp"></div>
+                            </div>
+                            <div class="timeline-item" onclick="stampStatus(this, 'CLEANSED')">
+                                <span class="date">M2.025</span>
+                                <h3>Incident INC0158755</h3>
+                                <p>Executed tactical remediation protocols to restore system integrity and compliance.</p>
+                                <div class="stamp"></div>
+                            </div>
+                            <div class="timeline-item" onclick="stampStatus(this, 'INITIATED')">
+                                <span class="date">M2.026</span>
+                                <h3>The Time-Skip Directive</h3>
+                                <p>Architected a multi-season narrative transition, bridging initial encounters directly into the late-series conflicts of Season 3, while preserving the delicate masks of tragic personas.</p>
+                            <div class="stamp"></div>
+                        </div>
+                        <div class="timeline-item" onclick="stampStatus(this, 'ENFORCED')">
+                                <span class="date">M2.026</span>
+                                <h3>The Litany of Asset Return</h3>
+                                <p>Forged a formalized acknowledgment cipher to document the transfer of hardware artifacts and bind users to their strict data preservation oaths.</p>
+                                <div class="stamp"></div>
+                        </div>
+                        <div class="timeline-item" onclick="stampStatus(this, 'ARCHIVED')">
+                                <span class="date">M3.026</span>
+                                <h3>The Colchis Inquiry</h3>
+                                <p>Conducted deep-lore divinations into the lost histories of Colchis and Calth, documenting the ancient machinations between Lorgar and Roboute Guilliman.</p>
+                                <div class="stamp"></div>
+                        </div>
+                        </div>
+                        <p class="drag-hint" style="font-size:0.75rem; margin-top:15px; color:#777;">(Click on an event to toggle its status mark)</p>
+                    </div>
+                    <div class="page-footer">
+                        <span>2</span>
+                        <span onclick="turnPage(2)">Turn Forth &#8594;</span>
+                    </div>
+                </div>
+                
+                <div class="back paper"> <!-- LEFT SPREAD 2: Services / Skills -->
+                    <div class="content">
+                        <h2>Wards & Arsenal</h2>
+                        
+                        <div class="decorative-divider"></div>
+
+                        <div class="services-grid">
+                            <div class="service-card" onmouseover="awakenMachineSpirit(this)">
+                                <h4>The Aegis</h4>
+                                <p>Cybersecurity Compliance.</p>
+                            </div>
+                            <div class="service-card" onmouseover="awakenMachineSpirit(this)">
+                                <h4>The Vault</h4>
+                                <p>Asset Management.</p>
+                            </div>
+                            <div class="service-card" onmouseover="awakenMachineSpirit(this)">
+                                <h4>Tech Priest</h4>
+                                <p>IT Support & Calibration.</p>
+                            </div>
+                            <div class="service-card" onmouseover="awakenMachineSpirit(this)">
+                                <h4>Loremaster</h4>
+                                <p>Narrative Design.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="decorative-divider" style="margin-top: 15px;"></div>
+                        
+                        <h3 style="margin-top:15px; font-size:1.1rem; color:#fff; text-align: center; letter-spacing: 2px;">Arcane Arts</h3>
+                        <div class="skills-grid" style="margin-top:15px; justify-content: center;">
+                            <div class="skill-box">Auditing Rituals</div>
+                            <div class="skill-box">System Remediation</div>
+                            <div class="skill-box">Worldbuilding</div>
+                            <div class="skill-box">Lore Architecture</div>
+                            <!-- Mảng IT / Hardware Support -->
+                            <div class="skill-box">Machine Spirit Appeasement</div> 
+                            <div class="skill-box">Threat Exorcism</div>
+
+                            <!-- Mảng Narrative / Roleplay -->
+                            <div class="skill-box">Persona Architecture</div>
+                            <div class="skill-box">Fictional Geopolitics</div>
+                        </div>
+                    </div>
+                    <div class="page-footer">
+                        <span onclick="turnBack(2)">&#8592; Turn Back</span>
+                        <span>3</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Latest Campaign (Front) & Contact Form (Back) -->
+            <div class="page" id="page-3" style="z-index: 12;">
+                <div class="front paper"> <!-- RIGHT SPREAD 2: Project -->
+                    <div class="content">
+                        <h2>Latest Campaign</h2>
+                        <div class="project-card">
+                            <div class="project-img">
+                                <span class="img-text">Vox Machina: The Time-Skip</span>
+                                <div class="hidden-lore">"A playful mask hiding a tragic past..."</div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Narrative Transition</h3>
+                                <p class="tech-used">Systems Engaged: Worldbuilding, Character Psychology, Scenario Drafting.</p>
+                                <p>Engineered a multi-season roleplay transition bridging the initial encounters directly into the late-series action of Season 3.</p>
+                                <p style="font-size: 0.85rem; color: #888; font-style: italic; margin-bottom: 15px;">Maintained character continuity despite hidden, tragic backgrounds.</p>
+                                
+                                <div class="project-actions" style="text-align: center; margin-top: 20px;">
+                                    <button class="btn-small" onclick="showModal('Restricted Archives', 'The forbidden texts are currently sealed. Only the Inner Circle may proceed.')">Access Archives</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-footer">
+                        <span>4</span>
+                        <span onclick="turnPage(3)">Turn Forth &#8594;</span>
+                    </div>
+                </div>
+                
+                <div class="back paper"> <!-- LEFT SPREAD 3: Contact Form -->
+                    <div class="content">
+                        <h2>Join the Legion</h2>
+                        <p style="margin-bottom: 20px; font-style: italic; color: #a0a0a0; text-align: center; font-size: 0.95rem;">
+                            "Whether you seek to forge an alliance or require aid from a veteran, transmit your missive here."
+                        </p>
+                        
+                        <form class="legion-form" onsubmit="transmitMessage(event)">
+                            <div class="input-group">
+                                <label>Designation (Name)</label>
+                                <input type="text" placeholder="Enter your title..." required>
+                            </div>
+                            <div class="input-group">
+                                <label>Vox Frequency (Email)</label>
+                                <input type="email" placeholder="Enter routing address..." required>
+                            </div>
+                            <div class="input-group">
+                                <label>The Missive (Message)</label>
+                                <textarea placeholder="State your intent..." required></textarea>
+                            </div>
+                            <button class="btn-action" type="submit" style="margin-top: 10px;">Transmit to Araziel</button>
+                        </form>
+                    </div>
+                    <div class="page-footer">
+                        <span onclick="turnBack(3)">&#8592; Turn Back</span>
+                        <span>5</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 4: The End (Front) & Back Cover (Back) -->
+            <div class="page" id="page-4" style="z-index: 11;">
+                <div class="front paper"> <!-- RIGHT SPREAD 3: The End -->
+                    <div class="content" style="text-align: center; justify-content: center; display: flex; flex-direction: column; height: 100%;">
+                        <div class="decorative-divider" style="margin-bottom: 20px; width: 60%; margin-left: auto; margin-right: auto;"></div>
+                        <h2 style="border: none; margin-bottom: 10px; font-size: 2rem;">The End</h2>
+                        <p class="subtitle" style="margin-top: 0px; color: #888;">End of Transmission</p>
+                        <div class="decorative-divider" style="margin-top: 10px; width: 60%; margin-left: auto; margin-right: auto;"></div>
+                    </div>
+                    <div class="page-footer">
+                        <span>6</span>
+                        <span onclick="turnPage(4)">Seal the Tome &#8594;</span>
+                    </div>
+                </div>
+                
+                <div class="back cover-back">
+                    <div class="content" style="text-align: center; justify-content: center; display: flex; flex-direction: column; height: 100%;">
+                        
+                        <!-- Emblem Update: Glow mechanism changed -->
+                        <div class="emblem-container">
+                            <img src="image_64007a.png" class="legion-emblem" alt="Legion Emblem" onclick="awakenLegion()" title="Click to awaken the Legion">
+                        </div>
+                        
+                        <h2 class="glow-text" style="font-size: 1.8rem; margin-top: 20px; letter-spacing: 3px;">Araziel</h2>
+                        
+                        <button class="btn-action" onclick="turnBack(4)" style="margin-top: 40px;">Reawaken</button>
+                        <div class="drag-hint">Swipe / Drag right to re-open</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- HỆ THỐNG MODAL DÙNG CHUNG (Custom Alert) -->
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modal-title" class="glow-text" style="font-size: 1.6rem; margin-bottom: 15px;">Transmission Secured</h3>
+            <p id="modal-message" style="color: #bbb; line-height: 1.5; font-size: 1.1rem; font-style: italic;">
+                "The Inner Circle acknowledges your pledge. It is an absolute honor to forge this alliance. Await further instructions."
+            </p>
+            <button class="btn-action" style="margin-top: 25px;" onclick="closeModal()">Acknowledge</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
