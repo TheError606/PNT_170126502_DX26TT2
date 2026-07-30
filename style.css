@@ -383,38 +383,42 @@ button:hover { background: rgba(9, 121, 105, 0.15); box-shadow: 0 0 15px var(--e
 .modal-overlay.show .modal-content { transform: scale(1) translateY(0); }
 
 
-/* --- TỐI ƯU HÓA CHO MÀN HÌNH ĐIỆN THOẠI (DƯỚI 768PX) --- */
 @media screen and (max-width: 768px) {
-    /* Thu nhỏ toàn bộ cuốn sách để vừa với chiều ngang màn hình */
     body {
-        /* Đảm bảo không bị cuộn ngang gây khó chịu */
-        overflow-x: hidden; 
+        overflow-y: auto;
     }
 
-    /* Thay đổi class .book hoặc class chứa sách của bạn cho phù hợp */
+    /* Hủy bỏ không gian 3D và dàn thẳng cuốn sách */
     .book {
-        /* Sử dụng transform: scale để thu nhỏ sách giữ nguyên tỷ lệ 3D */
-        transform: scale(0.5); /* Có thể tăng/giảm từ 0.4 đến 0.6 tùy kích thước gốc */
-        transform-origin: center center;
-        
-        /* Dịch chuyển sách vào đúng tâm màn hình nếu bị lệch */
-        margin-left: auto;
-        margin-right: auto;
-        left: 0;
-        right: 0;
+        perspective: none !important;
+        transform: none !important;
+        width: 95% !important;
+        height: auto !important;
+        margin: 20px auto !important;
+        display: flex !important;
+        flex-direction: column !important; /* Xếp dọc các trang */
     }
 
-    /* Nếu dùng tính năng lật trang, ép trang hiển thị tràn viền */
+    /* Chuyển các trang sách thành dạng khối xếp chồng lên nhau */
     .page {
-        width: 100vw !important; /* Mở rộng trang full màn hình mobile nếu cần */
-        height: auto;
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 500px; /* Chiều cao tối thiểu để chứa nội dung */
+        transform: none !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.8) !important;
+        margin-bottom: 30px !important;
+        border-radius: 8px !important;
     }
-}
 
-/* --- TỐI ƯU CHO MÀN HÌNH MÁY TÍNH BẢNG (768PX - 1024PX) --- */
-@media screen and (min-width: 769px) and (max-width: 1024px) {
-    .book {
-        transform: scale(0.75); /* Thu nhỏ vừa phải cho tablet */
-        transform-origin: center center;
+    /* Vô hiệu hóa hiệu ứng lật trang trên Mobile */
+    .page.flipped, 
+    .page:hover {
+        transform: none !important;
+    }
+    
+    /* Ẩn các nút bấm lật trang (nếu có) vì giờ đã chuyển sang cuộn dọc */
+    .next-btn, .prev-btn {
+        display: none !important;
     }
 }
