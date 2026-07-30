@@ -91,41 +91,6 @@ h1, h2, h3, h4, .glow-text, button, .subtitle, .date, .stamp {
     transition: transform 0.4s ease;
 }
 
-/* --- TỐI ƯU HÓA CHO MÀN HÌNH ĐIỆN THOẠI (DƯỚI 768PX) --- */
-@media screen and (max-width: 768px) {
-    /* Thu nhỏ toàn bộ cuốn sách để vừa với chiều ngang màn hình */
-    body {
-        /* Đảm bảo không bị cuộn ngang gây khó chịu */
-        overflow-x: hidden; 
-    }
-
-    /* Thay đổi class .book hoặc class chứa sách của bạn cho phù hợp */
-    .book {
-        /* Sử dụng transform: scale để thu nhỏ sách giữ nguyên tỷ lệ 3D */
-        transform: scale(0.5); /* Có thể tăng/giảm từ 0.4 đến 0.6 tùy kích thước gốc */
-        transform-origin: center center;
-        
-        /* Dịch chuyển sách vào đúng tâm màn hình nếu bị lệch */
-        margin-left: auto;
-        margin-right: auto;
-        left: 0;
-        right: 0;
-    }
-
-    /* Nếu dùng tính năng lật trang, ép trang hiển thị tràn viền */
-    .page {
-        width: 100vw !important; /* Mở rộng trang full màn hình mobile nếu cần */
-        height: auto;
-    }
-}
-
-/* --- TỐI ƯU CHO MÀN HÌNH MÁY TÍNH BẢNG (768PX - 1024PX) --- */
-@media screen and (min-width: 769px) and (max-width: 1024px) {
-    .book {
-        transform: scale(0.75); /* Thu nhỏ vừa phải cho tablet */
-        transform-origin: center center;
-    }
-}
 
 @media (max-width: 900px) { .book-wrapper { transform: scale(0.9); } }
 @media (max-width: 500px) { .book-wrapper { transform: scale(0.8); } }
@@ -416,3 +381,40 @@ button:hover { background: rgba(9, 121, 105, 0.15); box-shadow: 0 0 15px var(--e
 .modal-overlay.show { opacity: 1; pointer-events: auto; }
 .modal-content { background: #050505; border: 2px solid var(--emerald-dark); padding: 40px; border-radius: 5px; text-align: center; max-width: 450px; box-shadow: 0 0 40px rgba(9, 121, 105, 0.3), inset 0 0 20px rgba(0,0,0,1); transform: scale(0.8) translateY(-20px); transition: transform 0.4s ease, border-color 1s, box-shadow 1s; }
 .modal-overlay.show .modal-content { transform: scale(1) translateY(0); }
+
+
+/* --- TỐI ƯU HÓA CHO MÀN HÌNH ĐIỆN THOẠI (DƯỚI 768PX) --- */
+@media screen and (max-width: 768px) {
+    /* Thu nhỏ toàn bộ cuốn sách để vừa với chiều ngang màn hình */
+    body {
+        /* Đảm bảo không bị cuộn ngang gây khó chịu */
+        overflow-x: hidden; 
+    }
+
+    /* Thay đổi class .book hoặc class chứa sách của bạn cho phù hợp */
+    .book {
+        /* Sử dụng transform: scale để thu nhỏ sách giữ nguyên tỷ lệ 3D */
+        transform: scale(0.5); /* Có thể tăng/giảm từ 0.4 đến 0.6 tùy kích thước gốc */
+        transform-origin: center center;
+        
+        /* Dịch chuyển sách vào đúng tâm màn hình nếu bị lệch */
+        margin-left: auto;
+        margin-right: auto;
+        left: 0;
+        right: 0;
+    }
+
+    /* Nếu dùng tính năng lật trang, ép trang hiển thị tràn viền */
+    .page {
+        width: 100vw !important; /* Mở rộng trang full màn hình mobile nếu cần */
+        height: auto;
+    }
+}
+
+/* --- TỐI ƯU CHO MÀN HÌNH MÁY TÍNH BẢNG (768PX - 1024PX) --- */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .book {
+        transform: scale(0.75); /* Thu nhỏ vừa phải cho tablet */
+        transform-origin: center center;
+    }
+}
